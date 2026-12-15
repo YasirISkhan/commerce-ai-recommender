@@ -30,6 +30,13 @@ engine_kwargs = {}
 
 if DATABASE_URL.drivername.startswith("sqlite"):
     engine_kwargs["connect_args"] = {"check_same_thread": False}
+else:
+    engine_kwargs.update({
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+        "pool_size": 3,
+        "max_overflow": 2,
+    })
 
 engine = create_engine(DATABASE_URL, **engine_kwargs)
 
@@ -194,13 +201,12 @@ def upsert_products(products: Iterable[dict]) -> None:
 # --------------------------------------------------
 
 def get_product(product_id: str) -> ProductDB | None:
-    init_db()
+    
 
     with SessionLocal() as session:
         return session.get(ProductDB, product_id)
 
 def get_all_products() -> list[ProductDB]:
-    init_db()
 
     with SessionLocal() as session:
         stmt = select(ProductDB).order_by(ProductDB.brand, ProductDB.model)
@@ -227,7 +233,6 @@ def filter_product_ids(
     color: str | None = None,
 ) -> list[str]:
 
-    init_db()
 
     with SessionLocal() as session:
         stmt = select(ProductDB.product_id)
@@ -298,7 +303,6 @@ def consume_daily_query(user_id: str) -> int | None:
         None if the daily limit has been reached.
     """
 
-    init_db()
 
     today = datetime.now(timezone.utc).date()
 
@@ -335,8 +339,6 @@ def consume_daily_query(user_id: str) -> int | None:
         
 def get_daily_query_status(user_id: str) -> int:
     """Return the number of AI queries remaining today."""
-
-    init_db()
 
     today = datetime.now(timezone.utc).date()
 

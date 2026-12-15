@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from app.agent.chatbot import EcommerceChatbot
 from app.config import VECTOR_BACKEND
 from app.database import (
+    init_db,
     get_all_products,
     consume_daily_query,
     get_daily_query_status,
@@ -69,6 +70,8 @@ chatbot = None
 @app.on_event("startup")
 def startup_event():
     global chatbot
+
+    init_db()
     chatbot = EcommerceChatbot()
 
 
