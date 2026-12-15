@@ -1,0 +1,40 @@
+@'
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and vector stores
+vectorstore/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated embedding data
+product_embeddings.json
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Python tooling
+.streamlit/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+'@ | Set-Content .gitignore
+data/

@@ -1,0 +1,42 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: ecommerce-backend
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: "sqlite:////app/data/products.db"
+      CHROMA_PATH: "/app/data/vectorstore"
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ecommerce_data:/app/data
+      - model_cache:/root/.cache/huggingface
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: ecommerce-frontend
+    restart: unless-stopped
+
+    environment:
+      API_BASE_URL: "http://backend:8000"
+
+    ports:
+      - "8501:8501"
+
+    depends_on:
+      - backend
+
+volumes:
+  ecommerce_data:
+  model_cache:
