@@ -1,276 +1,198 @@
-# 🛍️ E-Commerce AI Recommendation Agent
+# 🛍️ CommerceAI — Smarter Shopping, Powered by AI
 
-A runnable reference implementation of an AI-powered e-commerce shopping
-assistant using:
+**An AI-powered e-commerce platform that makes product discovery conversational, intelligent, and personalized.**
 
-- Python
-- LangChain
-- LLM tool calling
-- Sentence Transformers
-- ChromaDB
-- SQLite + SQLAlchemy
-- FastAPI
-- Streamlit
+<p align="center">
+  <a href="https://commerceai-lake.vercel.app/">
+    <strong>🚀 Live Demo</strong>
+  </a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/YasirISkhan/commerce-ai-recommender">
+    <strong>💻 Source Code</strong>
+  </a>
+</p>
 
-The application combines semantic product search with structured product
-constraints such as category, brand, price, rating, and availability.
+---
 
-## Architecture
+## 🌟 Overview
 
-```text
-User
-  │
-  ▼
-Streamlit
-  │
-  ▼
-FastAPI
-  │
-  ▼
-LangChain Chatbot
-  │
-  ├───────────────┐
-  ▼               ▼
-search_products   get_product_details
-  │
-  ▼
-Product Search Engine
-  │
-  ├───────────────┐
-  ▼               ▼
-SQLite          ChromaDB
-structured      semantic
-filters         retrieval
-  │               │
-  └───────┬───────┘
-          ▼
-      Ranked Products
-          │
-          ▼
-      LLM Response
-          │
-          ▼
-   Product Recommendation Cards
+Traditional e-commerce platforms rely heavily on keyword-based searches, requiring customers to know exactly what they are looking for. Finding the right product often involves multiple searches, filters, and manual comparisons.
+
+**CommerceAI reimagines this experience using Artificial Intelligence.**
+
+Instead of navigating through countless filters, users can simply describe what they need in natural language.
+
+For example:
+
+> "I need a smartphone with at least 8GB RAM, good performance, and a budget under 2,000 SAR."
+
+CommerceAI understands the request, identifies relevant product attributes, searches the catalog using semantic retrieval and structured constraints, and presents relevant recommendations through an intelligent conversational assistant.
+
+The initial implementation focuses on smartphone discovery, with an architecture designed to support broader product catalogs.
+
+## ✨ Key AI Features
+
+| Feature | Description |
+|---|---|
+| 🤖 Conversational Shopping | LLM-powered assistant for natural-language product discovery. |
+| 🔍 Semantic Product Search | Vector-based retrieval that understands meaning and customer intent beyond exact keywords. |
+| 🎯 Personalized Recommendations | Context-aware product suggestions based on user requirements. |
+| 🧠 Intelligent Query Understanding | Extracts product attributes, budget constraints, and comparison criteria. |
+| ⚖️ AI-Driven Comparisons | Compares products and generates contextual insights to support purchasing decisions. |
+
+## 🏗️ System Architecture
+
+CommerceAI combines Large Language Models, semantic retrieval, structured product data, and a modern web application.
+
+**How it works:**
+
+1. **User Query:** The customer describes their product requirements in natural language.
+2. **Query Understanding:** The AI interprets the request and extracts relevant product constraints.
+3. **Hybrid Retrieval:** Semantic vector search and structured database filtering identify relevant products.
+4. **AI Reasoning:** The LLM processes retrieved product information and generates contextual recommendations.
+5. **Presentation:** Relevant products, comparisons, and explanations are presented through the conversational interface.
+
+### Architecture Flow
+
+```mermaid
+flowchart TD
+    A[Customer Query] --> B[React Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[LLM-powered AI Agent]
+    D --> E[Query Understanding]
+    E --> F[Hybrid Product Retrieval]
+    F --> G[Neon PostgreSQL + pgvector]
+    G --> H[Relevant Products]
+    H --> I[LLM Recommendation Generation]
+    I --> J[Product Cards & AI Response]
 ```
 
-## Project structure
+## 🛠️ Technology Stack
 
-```text
-ecommerce-ai-recommender/
-├── app/
-│   ├── agent/
-│   │   ├── chatbot.py
-│   │   └── prompts.py
-│   ├── api/
-│   │   └── main.py
-│   ├── ingestion/
-│   │   └── ingest_products.py
-│   ├── retrieval/
-│   │   ├── embeddings.py
-│   │   ├── product_search.py
-│   │   └── vector_store.py
-│   ├── tools/
-│   │   ├── product_tools.py
-│   │   └── tool_registry.py
-│   ├── config.py
-│   ├── database.py
-│   └── schemas.py
-├── data/
-│   └── products.csv
-├── frontend/
-│   └── streamlit_app.py
-├── tests/
-│   └── test_search.py
-├── .env.example
-├── .gitignore
-└── requirements.txt
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| LLM Integration | Groq, LangChain |
+| Embeddings | Sentence Transformers (`all-MiniLM-L6-v2`) |
+| Vector Search | PostgreSQL, pgvector |
+| Database | Neon PostgreSQL |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+## ☁️ Deployment
+
+CommerceAI is deployed using cloud hosting services:
+
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database & Vector Storage:** Neon PostgreSQL
+
+🔗 **Live Application:** https://commerceai-lake.vercel.app/
+
+## 🚀 Run Locally
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js and npm
+- Groq API key
+- Neon PostgreSQL database with pgvector enabled
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YasirISkhan/commerce-ai-recommender.git
+cd commerce-ai-recommender
 ```
 
-## 1. Create a virtual environment
+### 2. Configure the backend
 
-### Windows PowerShell
+Create and activate a virtual environment:
 
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 ```
 
-### Windows CMD
-
-```cmd
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-### Linux/macOS
+Install backend dependencies:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+pip install -r requirements.render.txt
 ```
 
-## 2. Install dependencies
+Configure your environment variables in a `.env` file using the project's configuration requirements:
 
-```bash
-pip install -r requirements.txt
+```env
+GROQ_API_KEY=your_groq_api_key
+NEON_DATABASE_URL=your_neon_database_url
 ```
 
-## 3. Configure your API key
-
-Copy `.env.example` to `.env`.
-
-### Windows
-
-```powershell
-copy .env.example .env
-```
-
-### Linux/macOS
-
-```bash
-cp .env.example .env
-```
-
-Then edit `.env`:
-
-```text
-OPENAI_API_KEY=your_real_key
-```
-
-You can also change `LLM_MODEL` if your account has access to another
-OpenAI chat model.
-
-## 4. Ingest the product catalog
-
-Run this from the project root:
-
-```bash
-python -m app.ingestion.ingest_products
-```
-
-This creates:
-
-```text
-products.db
-vectorstore/
-```
-
-The CSV is loaded into SQLite and embedded into ChromaDB.
-
-## 5. Test retrieval
-
-Run:
-
-```bash
-python -m pytest tests/test_search.py -q
-```
-
-If `pytest` is not installed:
-
-```bash
-pip install pytest
-```
-
-You can also test the search manually:
-
-```bash
-python -c "from app.retrieval.product_search import ProductSearchEngine; print(ProductSearchEngine().search('wireless headphones for travel', max_price=1500, min_rating=4.5))"
-```
-
-## 6. Start the FastAPI backend
-
-Open a terminal in the project root:
+Start the backend:
 
 ```bash
 uvicorn app.api.main:app --reload
 ```
 
-The API will be available at:
+Backend API documentation:
 
-```text
-http://127.0.0.1:8000
-```
+`http://localhost:8000/docs`
 
-Interactive API documentation:
+### 3. Configure the frontend
 
-```text
-http://127.0.0.1:8000/docs
-```
-
-Health check:
-
-```text
-http://127.0.0.1:8000/health
-```
-
-## 7. Start the Streamlit frontend
-
-Open a second terminal, activate the same virtual environment, and run:
+Open another terminal:
 
 ```bash
-streamlit run frontend/streamlit_app.py
+cd frontend/react-app
+npm install
+npm run dev
 ```
 
-Open the URL shown by Streamlit, normally:
+Open the local URL provided by Vite.
+
+**Note:** The application requires valid backend and database credentials to retrieve products and process AI queries.
+
+## 📁 Project Structure
 
 ```text
-http://localhost:8501
+commerce-ai-recommender/
+│
+├── app/
+│   ├── agent/          # AI agent and conversational logic
+│   ├── api/            # FastAPI endpoints
+│   ├── retrieval/      # Embeddings and product retrieval
+│   ├── tools/          # Product search and detail tools
+│   ├── ingestion/      # Product data processing
+│   ├── database.py     # Database operations
+│   └── schemas.py      # Application data models
+│
+├── frontend/
+│   └── react-app/      # React application
+│
+├── tests/              # Application tests
+├── requirements.txt
+└── README.md
 ```
 
-## Example queries
+## 🔮 Future Scope
 
-Try:
+CommerceAI is designed to evolve beyond conventional product search. Potential enhancements include:
 
-```text
-I need wireless headphones under 1500 SAR for travel.
-```
+- Multimodal product discovery using text and images.
+- Long-term conversational context and user preference learning.
+- Advanced recommendation and ranking algorithms.
+- Personalized shopping experiences across multiple product categories.
 
-```text
-Recommend a laptop under 5000 SAR for programming.
-```
+## 👨‍💻 Author
 
-```text
-Show me Apple laptops with a rating above 4.5.
-```
+**Yasir Khan**
 
-```text
-I need something lightweight for studying.
-```
+Computer Science | AI Engineering | LLM Applications | Intelligent Systems
 
-## Important notes
+- GitHub: [YasirISkhan](https://github.com/YasirISkhan)
+- Project Repository: [CommerceAI](https://github.com/YasirISkhan/commerce-ai-recommender)
 
-1. The sample dataset is intentionally small. Replace `data/products.csv`
-   with your own catalog when you are ready.
-2. After changing the CSV, run the ingestion command again.
-3. The first embedding-model load can take some time because the
-   Sentence Transformers model is downloaded and cached locally.
-4. The chatbot requires a valid `OPENAI_API_KEY`.
-5. SQLite and ChromaDB are local development stores in this version.
+---
 
-## What this package implements
+⭐ If you find CommerceAI interesting, consider giving the repository a star!
 
-This package covers the first implementation phase:
-
-1. Project setup
-2. Product dataset
-3. Configuration
-4. Embedding model
-5. Chroma vector store
-6. Product document creation
-7. Product ingestion
-8. Semantic retrieval
-9. Retrieval testing
-10. LangChain product tools
-11. LLM chatbot
-12. Conversation history
-13. Streamlit interface
-14. Product recommendation schema
-15. SQLite structured product database
-16. Hybrid structured + semantic retrieval
-17. FastAPI backend
-18. Streamlit → FastAPI integration
-19. Product recommendation cards
-
-It intentionally does not implement later production features such as
-authentication, Redis, PostgreSQL, Docker, CI/CD, advanced evaluation,
-or deployment.
+**CommerceAI — Turning product search into intelligent conversations.**
